@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সরি কিউটি ☹️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'SolaimanLipi', Arial, sans-serif;
+            background: linear-gradient(135deg, #FFB6C1 0%, #FF69B4 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            border: 3px solid #FF1493;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #FF1493;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(255, 20, 147, 0.2);
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #FF69B4;
+            margin-bottom: 30px;
+            font-style: italic;
+            font-size: 1.2em;
+        }
+        
+        .mama-niece-badge {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.5em;
+            background: #FFE4E1;
+            padding: 15px;
+            border-radius: 50px;
+            border: 2px dashed #FF69B4;
+        }
+        
+        .mama-niece-badge span {
+            background: #FF1493;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            margin: 0 10px;
+            display: inline-block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #FF1493;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        select, input, textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #FFB6C1;
+            border-radius: 15px;
+            font-size: 16px;
+            font-family: inherit;
+            background: #FFF0F5;
+        }
+        
+        select:focus, input:focus, textarea:focus {
+            border-color: #FF1493;
+            outline: none;
+            box-shadow: 0 0 10px rgba(255, 20, 147, 0.3);
+        }
+        
+        button {
+            background: linear-gradient(135deg, #FF69B4 0%, #FF1493 100%);
+            color: white;
+            border: none;
+            padding: 18px 30px;
+            font-size: 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.4);
+        }
+        
+        .output-section {
+            margin-top: 30px;
+            padding: 25px;
+            background: #FFF0F5;
+            border-radius: 20px;
+            border-left: 8px solid #FF1493;
+            display: none;
+            border: 2px solid #FFB6C1;
+        }
+        
+        .output-section.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .apology-message {
+            font-size: 22px;
+            line-height: 2;
+            color: #333;
+            margin-bottom: 25px;
+            white-space: pre-line;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.1);
+            border: 1px solid #FFB6C1;
+            text-align: left;
+            font-weight: 500;
+        }
+        
+        .share-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .share-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            color: white;
+            font-size: 16px;
+            transition: transform 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        .share-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .whatsapp { background: #25D366; }
+        .messenger { background: #0084FF; }
+        .copy { background: #FF1493; }
+        
+        .emoji-picker {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .emoji {
+            font-size: 40px;
+            cursor: pointer;
+            padding: 10px;
+            transition: transform 0.3s;
+            background: #FFE4E1;
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .emoji:hover {
+            transform: scale(1.2) rotate(10deg);
+            background: #FFB6C1;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            color: white;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .heart {
+            color: #FF1493;
+            font-size: 1.5em;
+            animation: heartbeat 1.5s ease infinite;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>😔 My little cutie 😔</h1>
+        <p class="subtitle">"জানোই তো আমি কাকে বেশি ভালোবাসি 🙃"</p>
+        
+        <div class="mama-niece-badge">
+            <span>👨‍🦱 পিয়ারি মামা</span>
+            <span class="heart">❤️‍🩹</span>
+            <span>কিউটি ভাগ্নী 🎀</span>
+        </div>
+        
+        <div class="form-group">
+            <label>কে লিখছে?</label>
+            <select id="sender">
+                <option value="mama" selected>পিয়ারি মামা (আমি)</option>
+                <option value="niece">কিউটি ভাগ্নী (ও)</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label>তোমার নাম (যেভাবে ডাকো)</label>
+            <input type="text" id="userName" value="পিয়ারি মামা" placeholder="যেমন: পিয়ারি মামা">
+        </div>
+        
+        <div class="form-group">
+            <label>কেন কথা বলোনি?</label>
+            <select id="reason">
+                <option value="low">অনেক বেশি low ছিলাম 😔</option>
+                <option value="rag">কথা বন্ধ করে ছিলাম (মূর্খের মতো)</option>
+                <option value="phone">মেসেজ দেওয়ার চেষ্টা করিনি</option>
+                <option value="miss">খুব মিস করছিলাম 💗</option>
+                <option value="custom">নিজের মতো লিখবো</option>
+            </select>
+        </div>
+        
+        <div class="form-group" id="customReasonGroup" style="display: none;">
+            <label>তোমার বকা লিখ (মন খুলে লিখ)</label>
+            <textarea id="customReason" rows="3" placeholder="যা যা বলতে চাও, তা লিখো..."></textarea>
+        </div>
+        
+        <div class="emoji-picker">
+            <span class="emoji" onclick="addEmoji('🙁')">🙁</span>
+            <span class="emoji" onclick="addEmoji('🥺')">🥺</span>
+            <span class="emoji" onclick="addEmoji('💔')">💔</span>
+            <span class="emoji" onclick="addEmoji('💗')">💗</span>
+            <span class="emoji" onclick="addEmoji('🩹')">🩹</span>
+            <span class="emoji" onclick="addEmoji('❤️‍🩹')">❤️‍🩹</span>
+            <span class="emoji" onclick="addEmoji('😭')">😭</span>
+            <span class="emoji" onclick="addEmoji('🤍')">🤍</span>
+        </div>
+        
+        <button onclick="generateApology()">✨ পিয়ারি মামার ক্ষমার চিঠি তৈরি করো ✨</button>
+        
+        <div class="output-section" id="outputSection">
+            <h2 style="color: #FF1493; margin-bottom: 15px; text-align: center;">💌 পিয়ারি মামার চিঠি 💌</h2>
+            <div class="apology-message" id="apologyMessage"></div>
+            
+            <div class="share-buttons">
+                <button class="share-btn whatsapp" onclick="shareWhatsApp()">📱 WhatsApp-এ পাঠাও</button>
+                <button class="share-btn messenger" onclick="shareMessenger()">💬 Messenger-এ পাঠাও</button>
+                <button class="share-btn copy" onclick="copyMessage()">📋 কপি করে নে</button>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <span class="heart">❤️‍🩹</span> মামা আর কিউটি ভাগ্নীর সম্পর্ক যেন never ends <span class="heart">❤️‍🩹</span>
+    </footer>
+
+    <script>
+        let currentMessage = '';
+        
+        document.getElementById('reason').addEventListener('change', function() {
+            if (this.value === 'custom') {
+                document.getElementById('customReasonGroup').style.display = 'block';
+            } else {
+                document.getElementById('customReasonGroup').style.display = 'none';
+            }
+        });
+        
+        function addEmoji(emoji) {
+            alert('😊 ইমোজি "' + emoji + '" মেসেজে যোগ হবে! (এই ভার্সনে শুধু ডেমো)');
+        }
+        
+        function generateApology() {
+            const sender = document.getElementById('sender').value;
+            const userName = document.getElementById('userName').value || 'পিয়ারি মামা';
+            let reason = document.getElementById('reason').value;
+            const reasonText = document.getElementById('reason').selectedOptions[0].text;
+            
+            if (reason === 'custom') {
+                reason = document.getElementById('customReason').value || 'আমার ভুলের জন্য';
+            } else {
+                const reasonMap = {
+                    'low': 'অনেক বেশি low ছিলাম, মনটা একদম খারাপ ছিল',
+                    'rag': 'কথা বন্ধ করে ছিলাম — মূর্খের মতো, এখন বুঝতে পারছি',
+                    'phone': 'মেসেজ দেওয়ার চেষ্টা করিনি, জানি তোর কষ্ট হয়েছে',
+                    'miss': 'তোকে খুব মিস করছিলাম, কিন্তু কথা না হলেও ভালোবাসা কি কমে যায়?'
+                };
+                reason = reasonMap[reason] || reason;
+            }
+            
+            let message = '';
+            
+            if (sender === 'mama') {
+                message = `💔 কিউটি 🥺,
+
+"জানোই তো আমি কাকে বেশি ভালোবাসি"
+
+${reason}।
+
+
+তুমি রাগ করো , অভিমান করো... কিন্তু আপন তো আমারই । 
+কিন্তু একবার মামা বলে ডাকবা না? " মামা" বলে একবার ডাকলেই সব ঠিক হয়ে যাবে। 😭
+
+সরি, খুশিইইইইই!!! 😭😭
+সরি, সত্যি সত্যি সরি ☹️
+ 
+আমার কিউটি 🎀
+
+—— তোমার "পিয়ারি মামা"
+${userName}
+❤️‍🩹❤️‍🩹❤️‍🩹`;
+            } else {
+                message = `💗 পিয়ারি মামা 🥺,
+
+জানি তুমি কাকে বেশি ভালোবাসো — আর আমি জানি আমি কাকে বেশি ভালোবাসি।
+
+
+            
+            
+            currentMessage = message;
+            document.getElementById('apologyMessage').innerText = message;
+            document.getElementById('outputSection').classList.add('show');
+        }
+        
+        function shareWhatsApp() {
+            const text = encodeURIComponent(currentMessage);
+            window.open(`https://wa.me/?text=${text}`, '_blank');
+        }
+        
+        function shareMessenger() {
+            copyMessage();
+            alert('💬 মেসেঞ্জারে গিয়ে পেস্ট করে দাও!');
+        }
+        
+        function copyMessage() {
+            navigator.clipboard.writeText(currentMessage).then(function() {
+                alert('✅ চিঠি কপি হয়ে গেছে! এখন মেসেঞ্জার/হোয়াটসঅ্যাপে পেস্ট করে পাঠিয়ে দাও।');
+            }, function() {
+                alert('❌ কপি হয়নি। নিজে সিলেক্ট করে কপি করো।');
+            });
+        }
+    </script>
+</body>
+</html>
